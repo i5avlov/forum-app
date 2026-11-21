@@ -44,6 +44,9 @@ namespace ForumApp
 
             app.UseAuthorization();
 
+            // Razor page routes resolving 
+            app.MapRazorPages(); 
+
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
