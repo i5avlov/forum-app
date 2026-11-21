@@ -125,6 +125,44 @@ namespace ForumApp.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "Category description",
+                            Name = "Business"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "Category description",
+                            Name = "Arts"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "Category description",
+                            Name = "Science"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Description = "Category description",
+                            Name = "Sports"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Description = "Category description",
+                            Name = "AI"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Description = "Category description",
+                            Name = "Misc"
+                        });
                 });
 
             modelBuilder.Entity("ForumApp.Data.Models.Comment", b =>

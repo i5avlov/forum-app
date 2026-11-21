@@ -1,4 +1,5 @@
-﻿using ForumApp.Data.Models;
+﻿using ForumApp.Data.Configurations;
+using ForumApp.Data.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
@@ -28,6 +29,8 @@ public class ForumAppContext : IdentityDbContext<ApplicationUser>
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+
+        builder.ApplyConfiguration(new CategoryConfiguration()); 
 
         builder.Entity<Comment>(entity =>
         {
