@@ -1,5 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using ForumApp.Common;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using static ForumApp.Common.ValidationConstants.Discussion; 
 
 namespace ForumApp.Data.Models
 {
@@ -9,10 +11,10 @@ namespace ForumApp.Data.Models
         public int Id { get; set; }
 
         [Required]
-        [MaxLength(200)]
+        [MaxLength(TitleMaxLength)]
         public string Title { get; set; } = null!;
 
-        [MaxLength(2000)] 
+        [MaxLength(DescriptionMaxLength)] 
         public string? Description { get; set; }
 
         [Required]
