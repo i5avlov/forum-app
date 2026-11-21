@@ -124,7 +124,7 @@ namespace ForumApp.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Categories");
+                    b.ToTable("Categories", (string)null);
 
                     b.HasData(
                         new
@@ -197,7 +197,7 @@ namespace ForumApp.Data.Migrations
 
                     b.HasIndex("DiscussionId");
 
-                    b.ToTable("Comments");
+                    b.ToTable("Comments", (string)null);
                 });
 
             modelBuilder.Entity("ForumApp.Data.Models.Country", b =>
@@ -215,7 +215,7 @@ namespace ForumApp.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Countries");
+                    b.ToTable("Countries", (string)null);
                 });
 
             modelBuilder.Entity("ForumApp.Data.Models.Discussion", b =>
@@ -251,7 +251,7 @@ namespace ForumApp.Data.Migrations
 
                     b.HasIndex("OpenerUserId");
 
-                    b.ToTable("Discussions");
+                    b.ToTable("Discussions", (string)null);
                 });
 
             modelBuilder.Entity("ForumApp.Data.Models.Vote", b =>
@@ -272,7 +272,7 @@ namespace ForumApp.Data.Migrations
 
                     b.HasIndex("VoterUserId");
 
-                    b.ToTable("Votes");
+                    b.ToTable("Votes", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
