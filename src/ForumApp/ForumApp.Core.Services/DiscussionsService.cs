@@ -1,7 +1,9 @@
 ﻿using ForumApp.Core.Models.Discussion;
+using ForumApp.Core.Models.User;
 using ForumApp.Core.Services.Contracts;
 using ForumApp.Data;
 using ForumApp.Data.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace ForumApp.Core.Services
 {
@@ -26,6 +28,23 @@ namespace ForumApp.Core.Services
 
             await this.context.Discussions.AddAsync(entity);
             await this.context.SaveChangesAsync(); 
+        }
+
+        public async Task<IEnumerable<DiscussionIndexViewModel>> GetAllAsync()
+        {
+            return await this.context.Discussions
+                .Select(d => new DiscussionIndexViewModel()
+                { 
+                    Id = d.Id, 
+                    Title = d.Title, 
+                    CommentsCount = d.Comments.Count(), 
+                    OpenerUser = new UserViewModel()
+                    { 
+                        Id = d.OpenerUser.Id, 
+                        Name = $"{d.OpenerUser.FirstName} {d.OpenerUser.LastName}" 
+                    }
+                })
+                .ToListAsync(); 
         }
     }
 }

@@ -22,9 +22,17 @@ namespace ForumApp.Controllers
         } 
 
         [HttpGet]
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            try
+            {
+                IEnumerable<DiscussionIndexViewModel> model = await this.discussionsService.GetAllAsync(); 
+                return View(model); 
+            }
+            catch
+            {
+                return BadRequest(); 
+            } 
         }
 
         [HttpGet]

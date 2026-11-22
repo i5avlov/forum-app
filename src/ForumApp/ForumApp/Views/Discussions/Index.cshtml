@@ -1,6 +1,29 @@
-﻿@{ 
+﻿@model IEnumerable<DiscussionIndexViewModel> 
+
+@{ 
     ViewData["Title"] = "All Discussions"; 
 } 
 
 <h1 class="h3">@ViewData["Title"]</h1> 
-<p></p> 
+
+@if (Model.Any())
+{
+    <div>
+        @foreach (var d in Model)
+        {
+            <article>
+                <p> 
+                    <a asp-controller="Discussions" asp-action="Details" asp-route-id="@d.Id">@d.Title</a>
+                </p>
+                <footer>
+                    <img class="user-photo" src="@d.OpenerUser.PhotoUrl" /> 
+                    <span class="user-name">@d.OpenerUser.Name</span> 
+                </footer>
+            </article>
+        }
+    </div>
+} 
+else
+{
+    <p>No discussions yet.</p>    
+}
