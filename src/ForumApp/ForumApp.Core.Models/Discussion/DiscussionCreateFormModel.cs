@@ -15,7 +15,8 @@ namespace ForumApp.Core.Models.Discussion
             MinimumLength = DescriptionMinLength)]
         public string? Description { get; set; }
 
-        [Required] 
+        [Required]
+        [Display(Name = "Category")] 
         public int CategoryId { get; set; } 
 
         public IEnumerable<CategoryViewModel> Categories { get; set; } = new List<CategoryViewModel>();

@@ -1,3 +1,5 @@
+using ForumApp.Core.Services;
+using ForumApp.Core.Services.Contracts;
 using ForumApp.Data;
 using ForumApp.Data.Models;
 using Microsoft.EntityFrameworkCore;
@@ -25,6 +27,9 @@ namespace ForumApp
                 options.SignIn.RequireConfirmedAccount = true;
             })
             .AddEntityFrameworkStores<ForumAppContext>();
+
+            // Discussions service 
+            builder.Services.AddScoped<IDiscussionsService, DiscussionsService>(); 
 
             var app = builder.Build(); 
             

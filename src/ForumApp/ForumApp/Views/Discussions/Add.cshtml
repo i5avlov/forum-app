@@ -1,0 +1,54 @@
+﻿@using ForumApp.Core.Models.Category
+@model DiscussionCreateFormModel 
+
+@{ 
+    ViewData["Title"] = "Create Discussion"; 
+} 
+
+<h1 class="h3">@ViewData["Title"]</h1> 
+<p></p> 
+
+<div class="row">
+    <div class="col-md-4">
+        <section>
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div> 
+
+                <div class="form-floating mb-3">
+                    <input asp-for="@Model.Title" class="form-control" aria-required="true" placeholder="" />
+                    <label asp-for="@Model.Title" class="form-label"></label>
+                    <span asp-validation-for="@Model.Title" class="text-danger"></span>
+                </div> 
+
+                <div class="form-floating mb-3">
+                    <textarea asp-for="@Model.Description" class="form-control" aria-required="false" placeholder=""></textarea>
+                    <label asp-for="@Model.Description" class="form-label"></label>
+                    <span asp-validation-for="@Model.Description" class="text-danger"></span>
+                </div> 
+
+                <div class="form-group mb-3"> 
+                    <select 
+                        class="form-select" 
+                        asp-for="@Model.CategoryId"
+                    > 
+                        <option value="">--- Choose category ---</option>
+                        @foreach (var c in Model.Categories)
+                        {
+                            <option value="@c.Id">@c.Name</option>
+                        }
+                    </select> 
+                    <span asp-validation-for="@Model.CategoryId" class="text-danger"></span>
+                </div> 
+                
+                <div>
+                    <button type="submit" class="w-100 btn btn-primary">Start Discussion</button>
+                </div>
+                
+            </form>
+        </section>
+    </div>
+</div> 
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+} 
