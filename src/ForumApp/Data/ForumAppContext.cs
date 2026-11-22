@@ -32,6 +32,8 @@ public class ForumAppContext : IdentityDbContext<ApplicationUser>
 
         builder.ApplyConfiguration(new CategoryConfiguration()); 
         builder.ApplyConfiguration(new CommentConfiguration()); 
-        builder.ApplyConfiguration(new VoteConfiguration());  
+        builder.ApplyConfiguration(new VoteConfiguration()); 
+        builder.ApplyConfiguration(new CountryConfiguration()); 
+        builder.ApplyConfiguration(new ApplicationUserConfiguration()); 
     }
 }

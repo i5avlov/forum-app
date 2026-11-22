@@ -103,6 +103,68 @@ namespace ForumApp.Data.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "707e60ab-9fb8-4216-af05-fdc9ba46f12f",
+                            AccessFailedCount = 0,
+                            Birthdate = new DateOnly(2008, 11, 17),
+                            ConcurrencyStamp = "2f1f954e-7126-4719-bc57-4efca30d1fe7",
+                            CountryId = 1,
+                            Email = "ivan@softuni.bg",
+                            EmailConfirmed = true,
+                            FirstName = "Ivan",
+                            LastName = "Ivanov",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "IVAN@SOFTUNI.BG",
+                            NormalizedUserName = "IVAN@SOFTUNI.BG",
+                            PasswordHash = "AQAAAAIAAYagAAAAEKab0X8sFjhQw6cHbGAxAxyoUawFDpKjpPt4t827k4xjliGhm9JJdpZCZIGmexuB1g==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "f83a5a86-cac2-4546-80ab-c8eb32fddf57",
+                            TwoFactorEnabled = false,
+                            UserName = "ivan@softuni.bg"
+                        },
+                        new
+                        {
+                            Id = "60d9f8d2-60be-4022-a21c-9cb348e2df32",
+                            AccessFailedCount = 0,
+                            Birthdate = new DateOnly(1989, 12, 7),
+                            ConcurrencyStamp = "1ac5b666-3b83-45f2-9e00-b6acb75ae5d5",
+                            CountryId = 4,
+                            Email = "marina@softuni.bg",
+                            EmailConfirmed = true,
+                            FirstName = "Marina",
+                            LastName = "Marinova",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "MARINA@SOFTUNI.BG",
+                            NormalizedUserName = "MARINA@SOFTUNI.BG",
+                            PasswordHash = "AQAAAAIAAYagAAAAEGIE25a4FOeVimmAUpWmuDqAk7SxzVd/DHBpCdhqt3Au0brIqo4g2jxDxyCE1iixAA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "f0d57bb1-3f5a-4719-899d-99459680ee63",
+                            TwoFactorEnabled = false,
+                            UserName = "marina@softuni.bg"
+                        },
+                        new
+                        {
+                            Id = "cf537215-9b9d-4190-aa15-47b12e0f2f19",
+                            AccessFailedCount = 0,
+                            Birthdate = new DateOnly(1963, 11, 27),
+                            ConcurrencyStamp = "73c33512-1727-4e98-b11a-b29aaab9d764",
+                            CountryId = 2,
+                            Email = "stancho@softuni.bg",
+                            EmailConfirmed = true,
+                            FirstName = "Stancho",
+                            LastName = "Stanchev",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "STANCHO@SOFTUNI.BG",
+                            NormalizedUserName = "STANCHO@SOFTUNI.BG",
+                            PasswordHash = "AQAAAAIAAYagAAAAEGGc8DzXrB34ihkeOQrQjXBNbURI0b1KA2CU3U4eH9CZMz7qXrixfCGttYKZSQl4Sw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "e1a294f7-3c17-4129-9b8c-b39c52bbf91f",
+                            TwoFactorEnabled = false,
+                            UserName = "stancho@softuni.bg"
+                        });
                 });
 
             modelBuilder.Entity("ForumApp.Data.Models.Category", b =>
@@ -124,7 +186,7 @@ namespace ForumApp.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Categories", (string)null);
+                    b.ToTable("Categories");
 
                     b.HasData(
                         new
@@ -197,7 +259,7 @@ namespace ForumApp.Data.Migrations
 
                     b.HasIndex("DiscussionId");
 
-                    b.ToTable("Comments", (string)null);
+                    b.ToTable("Comments");
                 });
 
             modelBuilder.Entity("ForumApp.Data.Models.Country", b =>
@@ -215,7 +277,34 @@ namespace ForumApp.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Countries", (string)null);
+                    b.ToTable("Countries");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Bulgaria"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Finland"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "UK"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "OAE"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Australia"
+                        });
                 });
 
             modelBuilder.Entity("ForumApp.Data.Models.Discussion", b =>
@@ -251,7 +340,7 @@ namespace ForumApp.Data.Migrations
 
                     b.HasIndex("OpenerUserId");
 
-                    b.ToTable("Discussions", (string)null);
+                    b.ToTable("Discussions");
                 });
 
             modelBuilder.Entity("ForumApp.Data.Models.Vote", b =>
@@ -272,7 +361,7 @@ namespace ForumApp.Data.Migrations
 
                     b.HasIndex("VoterUserId");
 
-                    b.ToTable("Votes", (string)null);
+                    b.ToTable("Votes");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
