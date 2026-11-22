@@ -93,5 +93,19 @@ namespace ForumApp.Controllers
                 return BadRequest(); 
             } 
         }
+
+        public async Task<IActionResult> Discussion(int id)
+        {
+            try
+            {
+                DiscussionViewModel model = await this.discussionsService.GetByIdAsync(id);
+                return View(model);
+            } 
+            catch (InvalidOperationException ex)
+            {
+                // No discussion 
+                return NotFound(); 
+            }
+        }
     }
 }

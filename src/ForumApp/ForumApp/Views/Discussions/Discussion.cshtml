@@ -1,0 +1,48 @@
+﻿@model DiscussionViewModel 
+
+@{
+    ViewData["Title"] = $"{Model.Title}"; 
+}
+
+<h1 class="h3">@ViewData["Title"]</h1> 
+<p>@Model.Description</p> 
+
+<div class="row"> 
+    <div class="col-md-6"> 
+        @if (Model.Comments.Any())
+        {
+            @foreach (var c in Model.Comments)
+            {
+                <article>
+                    <p>@c.Text</p> 
+                    <footer>
+                        <img src="@c.AuthorUser.PhotoUrl" /> 
+                        <span>@c.AuthorUser.Name</span> 
+                    </footer>
+                </article>
+            } 
+        } 
+        else
+        {
+            <p>No comments yet.</p> 
+        } 
+    </div>
+
+    <div class="col-md-4">
+        <section>
+            <form asp-controller="Comments" asp-action="Add" method="post"> 
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                <div class="form-floating mb-3">
+                    <textarea asp-for="@Model.Comment" class="form-control" aria-required="true" placeholder="" rows="5"></textarea> 
+                    <label asp-for="@Model.Comment" class="form-label"></label>
+                    <span asp-validation-for="@Model.Comment" class="text-danger"></span> 
+                </div>
+
+                <div>
+                    <button type="submit" class="w-100 btn btn-primary">Add Comment</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>

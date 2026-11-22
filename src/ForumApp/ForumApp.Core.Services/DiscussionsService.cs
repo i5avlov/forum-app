@@ -1,4 +1,5 @@
-﻿using ForumApp.Core.Models.Discussion;
+﻿using ForumApp.Core.Models.Comment;
+using ForumApp.Core.Models.Discussion;
 using ForumApp.Core.Models.User;
 using ForumApp.Core.Services.Contracts;
 using ForumApp.Data;
@@ -45,6 +46,31 @@ namespace ForumApp.Core.Services
                     }
                 })
                 .ToListAsync(); 
+        }
+
+        public async Task<DiscussionViewModel> GetByIdAsync(int id)
+        {
+            return await this.context.Discussions
+                .Where(d => d.Id == id)
+                .Select(d => new DiscussionViewModel()
+                {
+                    Id = d.Id,
+                    Title = d.Title, 
+                    Description = d.Description, 
+                    Comments = d.Comments
+                        .Select(c => new CommentViewModel()
+                        {
+                            Id = c.Id,
+                            Text = c.Text, 
+                            AuthorUser = new UserViewModel()
+                            {
+                                Id = c.AuthorUser.Id,
+                                Name = $"{c.AuthorUser.FirstName} {c.AuthorUser.LastName}"
+                            }
+                        })
+                        .ToList()
+                })
+                .FirstAsync(); 
         }
     }
 }
