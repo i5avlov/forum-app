@@ -13,7 +13,7 @@
         {
             <article>
                 <p> 
-                    <a asp-controller="Discussions" asp-action="Details" asp-route-id="@d.Id">@d.Title</a>
+                    <a asp-controller="Discussions" asp-action="Discussion" asp-route-id="@d.Id">@d.Title</a>
                 </p>
                 <footer>
                     <img class="user-photo" src="@d.OpenerUser.PhotoUrl" /> 
