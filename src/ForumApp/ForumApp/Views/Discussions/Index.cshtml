@@ -11,14 +11,11 @@
     <div>
         @foreach (var d in Model)
         {
-            <article>
-                <p> 
+            <article class="mb-4">
+                <p class="mb-2"> 
                     <a asp-controller="Discussions" asp-action="Discussion" asp-route-id="@d.Id">@d.Title</a>
                 </p>
-                <footer>
-                    <img class="user-photo" src="@d.OpenerUser.PhotoUrl" /> 
-                    <span class="user-name">@d.OpenerUser.Name</span> 
-                </footer>
+                <partial name="_UserPartial" model="@d.OpenerUser" /> 
             </article>
         }
     </div>

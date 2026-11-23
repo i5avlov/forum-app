@@ -15,12 +15,7 @@
             {
                 <article class="comment mb-4">
                     <p class="comment-text mb-2">@c.Text</p> 
-                    <footer class="user d-flex"> 
-                        <div class="user-photo me-2"> 
-                            <img src="@c.AuthorUser.PhotoUrl" />
-                        </div>
-                        <span class="user-name">@c.AuthorUser.Name</span> 
-                    </footer>
+                    <partial name="_UserPartial" model="@c.AuthorUser" /> 
                 </article> 
             } 
         } 
