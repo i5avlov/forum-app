@@ -1,17 +1,18 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using static ForumApp.Common.ValidationConstants.ApplicationUser;
 
 namespace ForumApp.Data.Models
 {
     public class ApplicationUser : IdentityUser 
     {
         [Required]
-        [MaxLength(100)]
+        [MaxLength(FirstNameMaxLength)] 
         public string FirstName { get; set; } = null!;
 
         [Required]
-        [MaxLength(150)]
+        [MaxLength(LastNameMaxLength)] 
         public string LastName { get; set; } = null!;
 
         [Required]

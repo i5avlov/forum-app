@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using static ForumApp.Common.ValidationConstants.Country;
 
 namespace ForumApp.Data.Models
 {
@@ -8,7 +9,7 @@ namespace ForumApp.Data.Models
         public int Id { get; set; }
 
         [Required]
-        [MaxLength(200)] 
+        [MaxLength(NameMaxLength)] 
         public string Name { get; set; } = null!;
 
         public IEnumerable<ApplicationUser> Users { get; set; } = new List<ApplicationUser>(); 
