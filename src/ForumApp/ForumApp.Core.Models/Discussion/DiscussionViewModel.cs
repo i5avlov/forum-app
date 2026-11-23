@@ -1,5 +1,6 @@
 ﻿using ForumApp.Core.Models.Comment;
 using System.ComponentModel.DataAnnotations;
+using ForumApp.Common; 
 
 namespace ForumApp.Core.Models.Discussion
 {
@@ -16,7 +17,8 @@ namespace ForumApp.Core.Models.Discussion
         public IEnumerable<CommentViewModel> Comments { get; set; } = new List<CommentViewModel>();
 
         [Required]
-        [StringLength(2000, MinimumLength = 2)]
+        [StringLength(ValidationConstants.Comment.TextMaxLength, 
+            MinimumLength = ValidationConstants.Comment.TextMinLength)]
         [Display(Name = "Your Comment")] 
         public string CommentText { get; set; } = null!; 
     }

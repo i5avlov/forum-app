@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using static ForumApp.Common.ValidationConstants.Comment; 
 
 namespace ForumApp.Data.Models
 {
@@ -9,7 +10,7 @@ namespace ForumApp.Data.Models
         public int Id { get; set; }
 
         [Required]
-        [MaxLength(2000)] 
+        [MaxLength(TextMaxLength)]  
         public string Text { get; set; } = null!;
 
         [Required]

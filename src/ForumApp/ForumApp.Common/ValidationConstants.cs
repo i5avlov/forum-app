@@ -10,5 +10,11 @@
             public const int DescriptionMinLength = 2;
             public const int DescriptionMaxLength = 2000; 
         }
+
+        public static class Comment
+        { 
+            public const int TextMinLength = 2;
+            public const int TextMaxLength = 2000; 
+        }
     }
 }
