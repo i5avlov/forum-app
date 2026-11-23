@@ -13,13 +13,15 @@
         {
             @foreach (var c in Model.Comments)
             {
-                <article>
-                    <p>@c.Text</p> 
-                    <footer>
-                        <img src="@c.AuthorUser.PhotoUrl" /> 
-                        <span>@c.AuthorUser.Name</span> 
+                <article class="comment mb-4">
+                    <p class="comment-text mb-2">@c.Text</p> 
+                    <footer class="user d-flex"> 
+                        <div class="user-photo me-2"> 
+                            <img src="@c.AuthorUser.PhotoUrl" />
+                        </div>
+                        <span class="user-name">@c.AuthorUser.Name</span> 
                     </footer>
-                </article>
+                </article> 
             } 
         } 
         else
@@ -30,13 +32,17 @@
 
     <div class="col-md-4">
         <section>
-            <form asp-controller="Comments" asp-action="Add" method="post"> 
-                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <form method="post"> 
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div> 
+
+                <input asp-for="@Model.Id" type="hidden" />
+                <input asp-for="@Model.Title" type="hidden" />
+                <input asp-for="@Model.Description" type="hidden" />
 
                 <div class="form-floating mb-3">
-                    <textarea asp-for="@Model.Comment" class="form-control" aria-required="true" placeholder="" rows="5"></textarea> 
-                    <label asp-for="@Model.Comment" class="form-label"></label>
-                    <span asp-validation-for="@Model.Comment" class="text-danger"></span> 
+                    <textarea asp-for="@Model.CommentText" class="form-control" placeholder="" style="height:100%;" rows="4"></textarea> 
+                    <label asp-for="@Model.CommentText" class="form-label"></label>
+                    <span asp-validation-for="@Model.CommentText" class="text-danger"></span> 
                 </div>
 
                 <div>
@@ -45,4 +51,4 @@
             </form>
         </section>
     </div>
-</div>
+</div> 
