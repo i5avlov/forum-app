@@ -8,6 +8,8 @@ namespace ForumApp.Core.Services.Contracts
 
         Task<IEnumerable<DiscussionIndexViewModel>> GetAllAsync(); 
 
-        Task<DiscussionViewModel> GetByIdAsync(int id); 
+        Task<DiscussionViewModel> GetByIdAsync(int id);
+
+        Task<bool> ExistsByIdAsync(int id); 
     }
 }

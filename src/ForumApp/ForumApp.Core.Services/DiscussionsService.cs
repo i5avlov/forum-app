@@ -31,6 +31,11 @@ namespace ForumApp.Core.Services
             await this.context.SaveChangesAsync(); 
         }
 
+        public async Task<bool> ExistsByIdAsync(int id)
+        {
+            return await this.context.Discussions.AnyAsync(d => d.Id == id); 
+        }
+
         public async Task<IEnumerable<DiscussionIndexViewModel>> GetAllAsync()
         {
             return await this.context.Discussions

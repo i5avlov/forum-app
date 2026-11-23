@@ -1,0 +1,11 @@
+﻿using ForumApp.Core.Models.Comment;
+
+namespace ForumApp.Core.Services.Contracts
+{
+    public interface ICommentsService 
+    {
+        Task AddAsync(string text, string authorUserId, int discussionId);
+
+        Task<IEnumerable<CommentViewModel>> GetAllByDiscussionIdAsync(int discussionId); 
+    }
+}

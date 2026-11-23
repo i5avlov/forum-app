@@ -5,9 +5,11 @@ namespace ForumApp.Core.Models.Discussion
 {
     public class DiscussionViewModel
     {
+        [Required] 
         public int Id { get; set; }
 
-        public string Title { get; set; } = null!;
+        [Required] 
+        public string Title { get; set; } = string.Empty; 
 
         public string? Description { get; set; } 
 
@@ -16,6 +18,6 @@ namespace ForumApp.Core.Models.Discussion
         [Required]
         [StringLength(2000, MinimumLength = 2)]
         [Display(Name = "Your Comment")] 
-        public string Comment { get; set; } = null!; 
+        public string CommentText { get; set; } = null!; 
     }
 }

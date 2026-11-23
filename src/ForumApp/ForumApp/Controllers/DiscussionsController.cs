@@ -1,4 +1,5 @@
 ﻿using ForumApp.Core.Models.Category;
+using ForumApp.Core.Models.Comment;
 using ForumApp.Core.Models.Discussion;
 using ForumApp.Core.Services.Contracts;
 using ForumApp.Data;
@@ -12,13 +13,16 @@ namespace ForumApp.Controllers
     {
         private readonly ForumAppContext context;
         private readonly IDiscussionsService discussionsService; 
+        private readonly ICommentsService commentsService; 
 
         public DiscussionsController(
             ForumAppContext context, 
-            IDiscussionsService discussionsService) 
+            IDiscussionsService discussionsService, 
+            ICommentsService commentsService) 
         {
             this.context = context;
-            this.discussionsService = discussionsService; 
+            this.discussionsService = discussionsService;
+            this.commentsService = commentsService; 
         } 
 
         [HttpGet]
@@ -94,6 +98,7 @@ namespace ForumApp.Controllers
             } 
         }
 
+        [HttpGet]
         public async Task<IActionResult> Discussion(int id)
         {
             try
@@ -105,6 +110,36 @@ namespace ForumApp.Controllers
             {
                 // No discussion 
                 return NotFound(); 
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Discussion(DiscussionViewModel model)
+        {
+            bool discussionExists = await this.discussionsService.ExistsByIdAsync(model.Id);
+            if (discussionExists == false)
+            {
+                return BadRequest();
+            }
+            if (ModelState.IsValid == false)
+            { 
+                IEnumerable<CommentViewModel> discussionComments = await this.commentsService.GetAllByDiscussionIdAsync(model.Id);
+                model.Comments = discussionComments; 
+                return View(model);
+            }
+            //string? loggedUserId = this.User.FindFirstValue(ClaimTypes.NameIdentifier);
+            //if (loggedUserId == null)
+            //{
+            //    return Unauthorized();
+            // 
+            try
+            {
+                await this.commentsService.AddAsync(model.CommentText, "707e60ab-9fb8-4216-af05-fdc9ba46f12f", model.Id);
+                return RedirectToAction(nameof(Discussion), new { Id = model.Id }); 
+            }
+            catch (Exception ex)
+            {
+                return View(model); 
             }
         }
     }
