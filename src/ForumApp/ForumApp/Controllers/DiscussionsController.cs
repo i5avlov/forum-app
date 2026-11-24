@@ -122,9 +122,9 @@ namespace ForumApp.Controllers
                 return BadRequest();
             }
             if (ModelState.IsValid == false)
-            { 
-                IEnumerable<CommentViewModel> discussionComments = await this.commentsService.GetAllByDiscussionIdAsync(model.Id);
-                model.Comments = discussionComments; 
+            {
+                model.OpenerUser = await this.discussionsService.GetOpenerUserByDiscussionIdAsync(model.Id); 
+                model.Comments = await this.commentsService.GetAllByDiscussionIdAsync(model.Id); 
                 return View(model);
             }
             //string? loggedUserId = this.User.FindFirstValue(ClaimTypes.NameIdentifier);

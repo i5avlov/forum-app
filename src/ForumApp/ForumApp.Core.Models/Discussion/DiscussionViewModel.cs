@@ -1,6 +1,7 @@
-﻿using ForumApp.Core.Models.Comment;
+﻿using ForumApp.Common; 
+using ForumApp.Core.Models.Comment;
+using ForumApp.Core.Models.User;
 using System.ComponentModel.DataAnnotations;
-using ForumApp.Common; 
 
 namespace ForumApp.Core.Models.Discussion
 {
@@ -12,7 +13,9 @@ namespace ForumApp.Core.Models.Discussion
         [Required] 
         public string Title { get; set; } = string.Empty; 
 
-        public string? Description { get; set; } 
+        public string? Description { get; set; }
+
+        public UserViewModel? OpenerUser { get; set; } 
 
         public IEnumerable<CommentViewModel> Comments { get; set; } = new List<CommentViewModel>();
 
