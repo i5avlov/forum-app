@@ -32,6 +32,8 @@ namespace ForumApp
             builder.Services.AddScoped<IDiscussionsService, DiscussionsService>(); 
             // Comments service 
             builder.Services.AddScoped<ICommentsService, CommentsService>(); 
+            // Votes service 
+            builder.Services.AddScoped<IVotesService, VotesService>(); 
 
             var app = builder.Build(); 
             

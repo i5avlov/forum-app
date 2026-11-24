@@ -1,4 +1,5 @@
 ﻿using ForumApp.Core.Models.User;
+using ForumApp.Core.Models.Vote;
 
 namespace ForumApp.Core.Models.Comment
 {
@@ -8,6 +9,8 @@ namespace ForumApp.Core.Models.Comment
 
         public string Text { get; set; } = null!;
 
-        public UserViewModel AuthorUser { get; set; } = null!; 
+        public UserViewModel AuthorUser { get; set; } = null!;
+
+        public VoteViewModel? Votes { get; set; } 
     }
 }
