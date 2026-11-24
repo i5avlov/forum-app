@@ -46,5 +46,10 @@ namespace ForumApp.Core.Services
                 }) 
                 .ToListAsync(); 
         }
+
+        public async Task<bool> ExistsByIdAsync(int id)
+        {
+            return await this.context.Comments.AnyAsync(c => c.Id == id);
+        } 
     }
 }

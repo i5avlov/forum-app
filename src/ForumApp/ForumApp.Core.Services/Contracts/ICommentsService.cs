@@ -6,6 +6,8 @@ namespace ForumApp.Core.Services.Contracts
     {
         Task AddAsync(string text, string authorUserId, int discussionId);
 
-        Task<IEnumerable<CommentViewModel>> GetAllByDiscussionIdAsync(int discussionId); 
+        Task<IEnumerable<CommentViewModel>> GetAllByDiscussionIdAsync(int discussionId);
+
+        Task<bool> ExistsByIdAsync(int id); 
     }
 }
