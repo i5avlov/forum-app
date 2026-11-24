@@ -1,4 +1,5 @@
 ﻿using ForumApp.Core.Models.Discussion;
+using ForumApp.Core.Models.User;
 
 namespace ForumApp.Core.Services.Contracts
 {
@@ -9,6 +10,8 @@ namespace ForumApp.Core.Services.Contracts
         Task<IEnumerable<DiscussionIndexViewModel>> GetAllAsync(); 
 
         Task<DiscussionViewModel> GetByIdAsync(int id);
+
+        Task<UserViewModel?> GetOpenerUserByDiscussionIdAsync(int discussionId); 
 
         Task<bool> ExistsByIdAsync(int id); 
     }
