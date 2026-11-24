@@ -2,7 +2,7 @@
 {
     public enum VoteType 
     { 
-        Positive, 
-        Negative 
+        Positive = 1, 
+        Negative = 2  
     }
 }
