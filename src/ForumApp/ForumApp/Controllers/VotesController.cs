@@ -1,6 +1,7 @@
 ﻿using ForumApp.Core.Services.Contracts;
 using ForumApp.Data.Models.Enums;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace ForumApp.Controllers
 {
@@ -22,15 +23,15 @@ namespace ForumApp.Controllers
 
         [HttpPost]
         public async Task<IActionResult> Vote(int commentId, int discussionId, string vote)
-        { 
+        {
             // No user 
-            //string? loggedUserId = this.User.FindFirstValue(ClaimTypes.NameIdentifier);
-            //if (loggedUserId == null)
-            //{
-            //    return Unauthorized();
-            //}
+            string? loggedUserId = this.User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (loggedUserId == null)
+            {
+                return Unauthorized();
+            }
 
-            
+
             bool discussionExists = await this.discussionsService.ExistsByIdAsync(discussionId);
             // No discussion 
             if (discussionExists == false)
@@ -54,7 +55,7 @@ namespace ForumApp.Controllers
 
             try
             { 
-                await this.votesService.VoteAsync(commentId, "cf537215-9b9d-4190-aa15-47b12e0f2f19", voteType); 
+                await this.votesService.VoteAsync(commentId, loggedUserId, voteType); 
                 return RedirectToAction("Discussion", "Discussions", new { Id = discussionId });
             }
             catch

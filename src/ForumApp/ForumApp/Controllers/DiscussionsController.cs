@@ -74,14 +74,14 @@ namespace ForumApp.Controllers
             }
             
             try
-            {  
-                //string loggedUserId = this.User.FindFirstValue(ClaimTypes.NameIdentifier)
-                //    // No user 
-                //    ?? throw new ArgumentNullException(); 
+            {
+                string loggedUserId = this.User.FindFirstValue(ClaimTypes.NameIdentifier)
+                    // No user 
+                    ?? throw new ArgumentNullException();
                 var category = await this.context.Categories.FirstOrDefaultAsync(c => c.Id == model.CategoryId)
                     // No category 
                     ?? throw new ArgumentOutOfRangeException(); 
-                await this.discussionsService.CreateAsync(model, "60d9f8d2-60be-4022-a21c-9cb348e2df32"); 
+                await this.discussionsService.CreateAsync(model, loggedUserId); 
                 return RedirectToAction(nameof(Index)); 
             }
             catch (ArgumentOutOfRangeException ae)
@@ -123,18 +123,18 @@ namespace ForumApp.Controllers
             }
             if (ModelState.IsValid == false)
             {
-                model.OpenerUser = await this.discussionsService.GetOpenerUserByDiscussionIdAsync(model.Id); 
-                model.Comments = await this.commentsService.GetAllByDiscussionIdAsync(model.Id); 
+                model.OpenerUser = await this.discussionsService.GetOpenerUserByDiscussionIdAsync(model.Id);
+                model.Comments = await this.commentsService.GetAllByDiscussionIdAsync(model.Id);
                 return View(model);
             }
-            //string? loggedUserId = this.User.FindFirstValue(ClaimTypes.NameIdentifier);
-            //if (loggedUserId == null)
-            //{
-            //    return Unauthorized();
-            // 
+            string? loggedUserId = this.User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (loggedUserId == null)
+            {
+                return Unauthorized();
+            }
             try
             {
-                await this.commentsService.AddAsync(model.CommentText, "707e60ab-9fb8-4216-af05-fdc9ba46f12f", model.Id);
+                await this.commentsService.AddAsync(model.CommentText, loggedUserId, model.Id);
                 return RedirectToAction(nameof(Discussion), new { Id = model.Id }); 
             }
             catch (Exception ex)
