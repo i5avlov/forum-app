@@ -1,8 +1,15 @@
 ﻿@model UserViewModel 
 
-<footer class="user d-flex">
+<footer class="user">
     <div class="user-photo me-2">
-        <img src="@Model.PhotoUrl" />
+        @if (string.IsNullOrEmpty(Model.PhotoUrl) == false)
+        {
+            <img src="@Model.PhotoUrl" />
+        } 
+        else
+        {
+            <div class="bi bi-person-circle"></div> 
+        } 
     </div>
     <span class="user-name">@Model.Name</span>
 </footer> 
