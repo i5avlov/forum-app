@@ -9,9 +9,39 @@
 <div class="row">
     <div class="col-md-4">
         <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
-            <h2>Create a new account.</h2>
+            <h2 class="h5">Create a new account.</h2>
             <hr />
-            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div> 
+            <div class="form-floating mb-3">
+                <input asp-for="Input.FirstName" class="form-control" aria-required="true" placeholder="Ivan" /> 
+                <label asp-for="Input.FirstName"></label>
+                <span asp-validation-for="Input.FirstName" class="text-danger"></span>
+            </div> 
+            <div class="form-floating mb-3">
+                <input asp-for="Input.LastName" class="form-control" aria-required="true" placeholder="Ivanov" />
+                <label asp-for="Input.LastName"></label>
+                <span asp-validation-for="Input.LastName" class="text-danger"></span>
+            </div> 
+            <div class="form-group mb-3"> 
+                <label asp-for="Input.Birthdate"></label> 
+                <input asp-for="Input.Birthdate" class="form-control" aria-required="true" placeholder="12.02.2000" /> 
+                <span asp-validation-for="Input.Birthdate" class="text-danger"></span>
+            </div> 
+            <div class="form-group mb-3"> 
+                <select asp-for="Input.CountryId" class="form-select" aria-required="true"> 
+                    <option value="">--- Choose your country ---</option> 
+
+                    @foreach (var c in Model.Countries) 
+                    {
+                        <option value="@c.Id">@c.Name</option> 
+                    }
+
+                    <option value="9">Does not exist</option> 
+                </select> 
+                <span asp-validation-for="Input.CountryId" class="text-danger"></span>
+            </div>
+
+
             <div class="form-floating mb-3">
                 <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
                 <label asp-for="Input.Email">Email</label>

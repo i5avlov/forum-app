@@ -2,6 +2,9 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 #nullable disable
 
+using ForumApp.Common;
+using ForumApp.Core.Models.Countries;
+using ForumApp.Core.Services.Contracts;
 using ForumApp.Data.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
@@ -12,6 +15,7 @@ using Microsoft.AspNetCore.WebUtilities;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 using System.Text.Encodings.Web;
+using static ForumApp.Common.ValidationConstants.ApplicationUser; 
 
 namespace ForumApp.Areas.Identity.Pages.Account
 {
@@ -22,14 +26,18 @@ namespace ForumApp.Areas.Identity.Pages.Account
         private readonly IUserStore<ApplicationUser> _userStore;
         private readonly IUserEmailStore<ApplicationUser> _emailStore;
         private readonly ILogger<RegisterModel> _logger;
-        private readonly IEmailSender _emailSender;
+        private readonly IEmailSender _emailSender; 
+        // Countries service
+        private readonly ICountriesService _countriesService; 
 
         public RegisterModel(
             UserManager<ApplicationUser> userManager,
             IUserStore<ApplicationUser> userStore,
             SignInManager<ApplicationUser> signInManager,
             ILogger<RegisterModel> logger,
-            IEmailSender emailSender)
+            IEmailSender emailSender,
+            // Countries service
+            ICountriesService countriesService)
         {
             _userManager = userManager;
             _userStore = userStore;
@@ -37,6 +45,8 @@ namespace ForumApp.Areas.Identity.Pages.Account
             _signInManager = signInManager;
             _logger = logger;
             _emailSender = emailSender;
+            // Countries service
+            _countriesService = countriesService; 
         }
 
         /// <summary>
@@ -45,6 +55,11 @@ namespace ForumApp.Areas.Identity.Pages.Account
         /// </summary>
         [BindProperty]
         public InputModel Input { get; set; }
+
+        /// <summary>
+        ///     All countries with an id and name 
+        /// </summary>
+        public IEnumerable<CountryViewModel> Countries { get; set; } 
 
         /// <summary>
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
@@ -65,6 +80,40 @@ namespace ForumApp.Areas.Identity.Pages.Account
         public class InputModel
         {
             /// <summary>
+            ///     User first name 
+            /// </summary>
+            [Required]
+            [StringLength(FirstNameMaxLength, 
+                ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", 
+                MinimumLength = FirstNameMinLength)]
+            [Display(Name = "First Name")] 
+            public string FirstName { get; set; }
+
+            /// <summary>
+            ///     User last name
+            /// </summary>
+            [Required]
+            [StringLength(LastNameMaxLength, 
+                ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", 
+                MinimumLength = LastNameMinLength)]
+            [Display(Name = "Last Name")]
+            public string LastName { get; set; }
+
+            /// <summary>
+            ///     User date of birth, intended to calculate their age 
+            /// </summary>
+            [Required]
+            [Display(Name = "Date of Birth")]
+            public string Birthdate { get; set; }
+
+            /// <summary>
+            ///     User country id 
+            /// </summary>
+            [Required]
+            [Display(Name = "Country")]
+            public int CountryId { get; set; } 
+
+            /// <summary>
             ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
@@ -78,7 +127,9 @@ namespace ForumApp.Areas.Identity.Pages.Account
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
             [Required]
-            [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+            [StringLength(100, 
+                ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", 
+                MinimumLength = 6)]
             [DataType(DataType.Password)]
             [Display(Name = "Password")]
             public string Password { get; set; }
@@ -98,15 +149,30 @@ namespace ForumApp.Areas.Identity.Pages.Account
         {
             ReturnUrl = returnUrl;
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+
+            // Load countries for country select control 
+            Countries = await _countriesService.GetAllAsync(); 
         }
 
         public async Task<IActionResult> OnPostAsync(string returnUrl = null)
         {
             returnUrl ??= Url.Content("~/");
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+
+            // Trying to parse date and adding model error on fail 
+            DateOnly birthdate = ParseDate(Input.Birthdate); 
+            // Searching for country id in DB and adding model error on fail  
+            int countryId = await ValidateCountryId(Input.CountryId); 
+            
             if (ModelState.IsValid)
             {
                 var user = CreateUser();
+
+                // Application user data 
+                user.FirstName = Input.FirstName; 
+                user.LastName = Input.LastName;
+                user.Birthdate = birthdate; 
+                user.CountryId = countryId; 
 
                 await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
                 await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
@@ -144,7 +210,9 @@ namespace ForumApp.Areas.Identity.Pages.Account
                 }
             }
 
-            // If we got this far, something failed, redisplay form
+            // Load countries for redisplay 
+            Countries = await _countriesService.GetAllAsync();
+            // If we got this far, something failed, redisplay form 
             return Page();
         }
 
@@ -169,6 +237,26 @@ namespace ForumApp.Areas.Identity.Pages.Account
                 throw new NotSupportedException("The default UI requires a user store with email support.");
             }
             return (IUserEmailStore<ApplicationUser>)_userStore;
+        }
+
+        private DateOnly ParseDate(string birthdateString)
+        {
+            bool dateParseSuccess = DateOnly.TryParseExact(birthdateString, "dd.MM.yyyy", out DateOnly birthdate);
+            if (dateParseSuccess == false)
+            {
+                ModelState.AddModelError("Input.Birthdate", "Wrong date entered");
+            }
+            return birthdate;
+        }
+
+        private async Task<int> ValidateCountryId(int countryId)
+        {
+            bool countryExists = await _countriesService.ExistsByIdAsync(countryId); 
+            if (countryExists == false)
+            {
+                ModelState.AddModelError("Input.CountryId", "No such country"); 
+            }
+            return countryId;
         }
     }
 }

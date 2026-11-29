@@ -24,7 +24,7 @@ namespace ForumApp
             // Add Identity 
             builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
             {
-                options.SignIn.RequireConfirmedAccount = true;
+                options.SignIn.RequireConfirmedAccount = true; 
             })
             .AddEntityFrameworkStores<ForumAppContext>();
 
@@ -33,7 +33,9 @@ namespace ForumApp
             // Comments service 
             builder.Services.AddScoped<ICommentsService, CommentsService>(); 
             // Votes service 
-            builder.Services.AddScoped<IVotesService, VotesService>(); 
+            builder.Services.AddScoped<IVotesService, VotesService>();
+            // Countries service 
+            builder.Services.AddScoped<ICountriesService, CountriesService>();
 
             var app = builder.Build(); 
             
