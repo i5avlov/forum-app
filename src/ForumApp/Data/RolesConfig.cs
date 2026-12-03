@@ -1,15 +1,17 @@
-﻿using ForumApp.Data.Models;
+﻿using ForumApp.Common;
+using ForumApp.Data.Models;
 using Microsoft.AspNetCore.Identity;
 
 namespace ForumApp.Data
 {
     public static class RolesConfig
-    { 
-        private static readonly string[] roleNames = ["User", "Moderator", "Admin"]; 
+    {
+
+        private static readonly string[] roleNames = Enum.GetNames<RoleNames>(); 
         private static readonly string[] userEmails = ["ivan@softuni.bg", "marina@softuni.bg", "stancho@softuni.bg"]; 
 
         public static void Seed(RoleManager<IdentityRole> roleManager)
-        {
+        { 
             foreach (var roleName in roleNames)
             {
                 bool roleExists = roleManager.RoleExistsAsync(roleName)
@@ -28,22 +30,16 @@ namespace ForumApp.Data
             RoleManager<IdentityRole> roleManager, 
             UserManager<ApplicationUser> userManager) 
         {
+            // All users receive role "user" 
             foreach (var userEmail in userEmails)
-            { 
+            {
                 // Role "user" 
-                string userRoleName = roleNames.ElementAt(0); 
-                bool roleExists = roleManager.RoleExistsAsync(userRoleName) 
-                    .GetAwaiter()
-                    .GetResult();
-                if (roleExists == false)
-                {
-                    CreateRole(roleManager, userRoleName); 
-                }
-                
-                AddUserToRoleByEmail(userEmail, userRoleName, userManager);  
+                string userRoleName = RoleNames.User.ToString();  
+                AddUserToRoleByEmail(userEmail, userRoleName, userManager, roleManager);  
             }
 
-            AddAdminUserToRoleByEmail(userEmails.ElementAt(2), userManager); 
+            // One user is assigned role "admin"
+            AddUserToRoleByEmail(userEmails.Last(), RoleNames.Admin.ToString(), userManager, roleManager); 
         } 
 
         private static void CreateRole(
@@ -63,39 +59,46 @@ namespace ForumApp.Data
         private static void AddUserToRoleByEmail(
             string userEmail,
             string roleName,
-            UserManager<ApplicationUser> userManager)
-        {
+            UserManager<ApplicationUser> userManager,
+            RoleManager<IdentityRole> roleManager) 
+        { 
+            // Find user by email 
             ApplicationUser? user = userManager.FindByEmailAsync(userEmail)
-                    .GetAwaiter()
-                    .GetResult();
+                .GetAwaiter()
+                .GetResult(); 
+            // No user with email 
             if (user == null)
             {
                 throw new ArgumentNullException($"User {userEmail} not found."); 
             }
+             
+            bool roleExists = roleManager.RoleExistsAsync(roleName)
+                .GetAwaiter()
+                .GetResult();
+            // Ensures the role exists
+            if (roleExists == false)
+            {
+                CreateRole(roleManager, roleName);
+            } 
+            
             bool userIsInRole = userManager.IsInRoleAsync(user, roleName)
                 .GetAwaiter()
-                .GetResult(); 
+                .GetResult();
+            // User is already in role 
             if (userIsInRole == true)
             {
                 return; 
-            }
+            } 
+
+            // User is put in role 
             IdentityResult identityResult = userManager.AddToRoleAsync(user, roleName)
                    .GetAwaiter()
-                   .GetResult();
+                   .GetResult(); 
+            // Error putting user in role 
             if (identityResult.Succeeded == false)
             {
                 throw new InvalidOperationException($"User {userEmail} was not added to role {roleName}."); 
             }
-        }
-
-        private static void AddAdminUserToRoleByEmail(
-            string adminUserEmail,
-            UserManager<ApplicationUser> userManager)
-        {
-            // Admin role name 
-            string adminRoleName = roleNames.ElementAt(2);
-
-            AddUserToRoleByEmail(adminUserEmail, adminRoleName, userManager);
-        }
+        } 
     }
 }
