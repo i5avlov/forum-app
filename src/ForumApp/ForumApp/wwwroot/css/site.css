@@ -49,10 +49,10 @@ body {
     
 }
 
-.vote-controls > *,
+/*.vote-controls > *,
 .votes {
     border: 1px solid var(--vote-controls-border-color); 
-}
+}*/
 
 .vote-controls > * {
     border-radius: 4px; 
