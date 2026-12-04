@@ -16,8 +16,7 @@ namespace ForumApp.Data.Models
         [Required]
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
-        [Required]
-        public DateTime UpdatedAt { get; set; } = DateTime.Now;
+        public DateTime? UpdatedAt { get; set; } 
 
         [Required]
         public string AuthorUserId { get; set; } = null!;
