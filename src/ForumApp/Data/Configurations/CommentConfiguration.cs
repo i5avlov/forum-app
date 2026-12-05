@@ -1,4 +1,5 @@
 ﻿using ForumApp.Data.Models;
+using ForumApp.Data.Seed;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -13,6 +14,8 @@ namespace ForumApp.Data.Configurations
                 .WithMany(d => d.Comments)
                 .HasForeignKey(c => c.DiscussionId)
                 .OnDelete(DeleteBehavior.NoAction);
+
+            builder.HasData(CommentsSeed.Comments); 
         }
     }
 }
