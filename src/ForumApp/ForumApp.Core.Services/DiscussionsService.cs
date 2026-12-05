@@ -65,11 +65,10 @@ namespace ForumApp.Core.Services
                     Title = d.Title, 
                     Description = d.Description, 
                     OpenerUser = new UserViewModel()
-                        {
-                            Id = d.OpenerUser.Id, 
-                            Name = $"{d.OpenerUser.FirstName} {d.OpenerUser.LastName}"
-                        }, 
-                    
+                    {
+                        Id = d.OpenerUser.Id, 
+                        Name = $"{d.OpenerUser.FirstName} {d.OpenerUser.LastName}"
+                    }, 
                     Comments = d.Comments
                         .Select(c => new CommentViewModel()
                         {
@@ -90,7 +89,11 @@ namespace ForumApp.Core.Services
                                 Name = $"{c.AuthorUser.FirstName} {c.AuthorUser.LastName}"
                             }
                         })
-                        .ToList()
+                        .ToList(), 
+                    CommentFormModel = new CommentFormModel()
+                    { 
+                        DiscussionId = d.Id 
+                    }
                 })
                 .FirstAsync(); 
         }

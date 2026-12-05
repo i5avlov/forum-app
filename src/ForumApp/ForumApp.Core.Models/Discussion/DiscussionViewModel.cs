@@ -20,9 +20,6 @@ namespace ForumApp.Core.Models.Discussion
         public IEnumerable<CommentViewModel> Comments { get; set; } = new List<CommentViewModel>();
 
         [Required]
-        [StringLength(ValidationConstants.Comment.TextMaxLength, 
-            MinimumLength = ValidationConstants.Comment.TextMinLength)]
-        [Display(Name = "Your Comment")] 
-        public string CommentText { get; set; } = null!; 
+        public CommentFormModel CommentFormModel { get; set; } = null!; 
     }
 }

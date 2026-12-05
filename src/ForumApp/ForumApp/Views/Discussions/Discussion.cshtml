@@ -64,10 +64,12 @@
                 <input asp-for="@Model.Title" type="hidden" />
                 <input asp-for="@Model.Description" type="hidden" /> 
 
+                <input asp-for="@Model.CommentFormModel.DiscussionId" type="hidden" /> 
+
                 <div class="form-floating mb-3">
-                    <textarea asp-for="@Model.CommentText" class="form-control" placeholder="" style="height:100%;" rows="4"></textarea> 
-                    <label asp-for="@Model.CommentText" class="form-label"></label>
-                    <span asp-validation-for="@Model.CommentText" class="text-danger"></span> 
+                    <textarea asp-for="@Model.CommentFormModel.CommentText" class="form-control" placeholder="" style="height:100%;" rows="4"></textarea> 
+                    <label asp-for="@Model.CommentFormModel.CommentText" class="form-label"></label>
+                    <span asp-validation-for="@Model.CommentFormModel.CommentText" class="text-danger"></span> 
                 </div>
 
                 <div>

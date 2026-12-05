@@ -134,7 +134,10 @@ namespace ForumApp.Controllers
             }
             try
             {
-                await this.commentsService.AddAsync(model.CommentText, loggedUserId, model.Id);
+                await this.commentsService.AddAsync(
+                    model.CommentFormModel.CommentText, 
+                    loggedUserId, 
+                    model.CommentFormModel.DiscussionId); 
                 return RedirectToAction(nameof(Discussion), new { Id = model.Id }); 
             }
             catch (Exception ex)
