@@ -23,7 +23,23 @@ body {
 
 body {
     --vote-controls-border-color: rgba(0, 0, 0, 0.2); 
-} 
+}
+
+.vote-button .bi {
+    font-size: 1.2rem;
+}
+
+    .vote-button .bi-hand-thumbs-up:hover {
+        color: var(--bs-success); 
+    }
+
+    .vote-button .bi-hand-thumbs-down:hover {
+        color: var(--bs-danger);
+    }
+    
+.vote-button {
+    position: relative; 
+}
 
 .user {
     display: flex; align-items: center; 
@@ -67,4 +83,5 @@ body {
         border-width: 0; border-left-width: 1px; 
         text-align: center;
     }
+
 
