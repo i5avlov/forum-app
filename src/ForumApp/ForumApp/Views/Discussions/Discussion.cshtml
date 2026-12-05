@@ -19,29 +19,29 @@
             {
                 <article class="comment mb-4">
                     
-                    <p class="comment-text mb-2">@c.Text</p>
-                    <div class="d-flex mb-3">
-                        <partial name="_UserPartial" model="@c.AuthorUser" />
+                    <partial name="_UserPartial" model="@c.AuthorUser" />
+                    <p class="comment-text mt-2 mb-2">@c.Text</p>
+                    <div class="d-flex mb-3"> 
                         <div class="align-self-end"> 
                             <form asp-controller="Votes" asp-action="Vote" method="post">
                                 <input name="commentId" value="@c.Id" type="hidden" />
                                 <input name="discussionId" value="@Model.Id" type="hidden" />
 
                                 <div class="vote-controls d-flex">
-                                <div class="d-flex align-items-center">
-                                    <button type="submit" name="vote" value="Positive" class="vote-button vote-button-up btn">
-                                        <i>+</i>
-                                    </button>
-                                    <div class="votes votes-positive">@c.Votes?.PositiveCount</div>
-                                </div>
+                                    <div class="d-flex align-items-center">
+                                        <button type="submit" name="vote" value="Positive" class="vote-button vote-button-up btn">
+                                            <i>+</i>
+                                        </button>
+                                        <div class="votes votes-positive">@c.Votes?.PositiveCount</div>
+                                    </div>
 
-                                <div class="d-flex align-items-center">
-                                    <button type="submit" name="vote" value="Negative" class="vote-button vote-button-up btn">
-                                        <i>-</i>
-                                    </button>
-                                    <div class="votes votes-negative">@c.Votes?.NegativeCount</div>
+                                    <div class="d-flex align-items-center">
+                                        <button type="submit" name="vote" value="Negative" class="vote-button vote-button-up btn">
+                                            <i>-</i>
+                                        </button>
+                                        <div class="votes votes-negative">@c.Votes?.NegativeCount</div>
+                                    </div>
                                 </div>
-                            </div>
                             </form>
                         </div>
                     </div>
