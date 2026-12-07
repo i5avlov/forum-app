@@ -20,6 +20,9 @@ namespace ForumApp.Core.Models.Discussion
         public IEnumerable<CommentViewModel> Comments { get; set; } = new List<CommentViewModel>();
 
         [Required]
-        public CommentFormModel CommentFormModel { get; set; } = null!; 
+        public CommentFormModel CommentFormModel { get; set; } = null!;
+
+        [Required]
+        public string LoggedUserId { get; set; } = string.Empty; 
     }
 }

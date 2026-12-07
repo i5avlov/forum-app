@@ -103,7 +103,12 @@ namespace ForumApp.Controllers
         {
             try
             {
-                DiscussionViewModel model = await this.discussionsService.GetByIdAsync(id);
+                DiscussionViewModel model = await this.discussionsService.GetByIdAsync(id); 
+
+                string? loggedUserId = this.User.FindFirstValue(ClaimTypes.NameIdentifier); 
+                // When user is logged in the user id is sent to the view 
+                model.LoggedUserId = loggedUserId ?? string.Empty; 
+
                 return View(model);
             } 
             catch (InvalidOperationException ex)
