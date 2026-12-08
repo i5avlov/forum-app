@@ -55,3 +55,16 @@ Entity Framework Core + MS SQL Server
 - UserId 
 - CommentId 
 - VoteType 
+
+## Seed  
+The seed contains a few categories, discussions with comments and users, as well as a few countries to choose from when user registers. 
+
+### Users 
+There are three users seeded. All share the same password. 
+
+| Name | Username | Password |
+| -------------- | -------------- | -------------- |
+| Marina Marinova | marina@softuni.bg | parola | 
+| Ivan Ivanov | ivan@softuni.bg | parola | 
+| Stancho Stanchev | stancho@softuni.bg | parola | 
+
