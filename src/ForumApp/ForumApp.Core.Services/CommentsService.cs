@@ -50,6 +50,53 @@ namespace ForumApp.Core.Services
         public async Task<bool> ExistsByIdAsync(int id)
         {
             return await this.context.Comments.AnyAsync(c => c.Id == id);
-        } 
+        }
+
+        public async Task<CommentUpdateModel> GetUpdateAsync(int id)
+        {
+            return await this.context
+                .Comments
+                .Where(c => c.Id == id)
+                .Select(c => new CommentUpdateModel()
+                {
+                    Id = c.Id, 
+                    Text = c.Text, 
+                    DiscussionTitle = c.Discussion.Title 
+                })
+                .FirstAsync(); 
+        }
+
+        public async Task<bool> UpdateAsync(CommentUpdateModel model)
+        {
+            Comment? entity = await this.context
+                .Comments
+                .FindAsync(model.Id);
+            if (entity == null)
+            {
+                return false; 
+            }
+            entity.Text = model.Text;
+            return await this.context.SaveChangesAsync() == 1; 
+        }
+
+        public async Task<bool> IsUserAuthorAsync(string userId, int commentId)
+        {
+            Comment? entity = await this.context
+                .Comments
+                .FindAsync(commentId);
+            if (entity == null)
+            {
+                return false;
+            }
+            return entity.AuthorUserId == userId; 
+        }
+
+        public async Task<int?> GetDiscussionIdAsync(int commentId)
+        {
+            Comment? entity = await this.context
+                .Comments
+                .FindAsync(commentId);
+            return entity?.DiscussionId; 
+        }
     }
 }

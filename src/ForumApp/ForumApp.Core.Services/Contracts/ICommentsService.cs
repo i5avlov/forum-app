@@ -8,6 +8,14 @@ namespace ForumApp.Core.Services.Contracts
 
         Task<IEnumerable<CommentViewModel>> GetAllByDiscussionIdAsync(int discussionId);
 
-        Task<bool> ExistsByIdAsync(int id); 
+        Task<bool> ExistsByIdAsync(int id);
+
+        Task<bool> IsUserAuthorAsync(string userId, int commentId); 
+
+        Task<CommentUpdateModel> GetUpdateAsync(int id);
+
+        Task<bool> UpdateAsync(CommentUpdateModel model);
+
+        Task<int?> GetDiscussionIdAsync(int commentId); 
     }
 }

@@ -1,0 +1,24 @@
+﻿@model CommentUpdateModel
+
+@{
+    ViewData["Title"] = "Edit Comment";
+}
+
+<div class="mb-4">
+    <h1 class="h3">@Model.DiscussionTitle</h1> 
+    <p>@ViewData["Title"]</p> 
+</div>
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+    <div class="form-floating mb-3">
+        <textarea asp-for="@Model.Text" class="form-control" placeholder="" style="height:100%;" rows="4"></textarea>
+        <label asp-for="@Model.Text" class="form-label"></label>
+        <span asp-validation-for="@Model.Text" class="text-danger"></span>
+    </div>
+
+    <div>
+        <button type="submit" class="w-100 btn btn-primary">Edit Comment</button>
+    </div>
+</form>
