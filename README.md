@@ -7,21 +7,51 @@ An ASP.NET Core web app intended to work like Reddit maybe - a number of discuss
 Users can 
 - browse and view discussions 
 - register and log in 
-    - view and change account 
     - participate in discussions with comments 
-        - possibly assessing other participants' comments 
-    - open discussions  
-    - give up or down-votes to other users' comments. 
+        - edit and delete their own comments 
+    - open discussions 
+        - edit their discussions titles and descriptions 
+    - give up or down-votes to other users' comments 
+    - find on their dashboard a list of the discussions they participated in 
 
 ## Database 
+Entity Framework Core + MS SQL Server 
+### Connection String 
 
-### Application User 
-Id | FirstName | LastName | Country | City | Birthdate | Posts
-### Discussion 
-Id | Topic | Category | Posts 
-### Post 
-Id | Title | Text | DiscussionId | UserId 
-### Category 
-Id | Name | ParentCategoryId | Discussions 
-### Vote 
-Id | UserId | PostId | IsPositive 
+*.appsettings.json* 
+
+    "Server=.; Database=ForumAppDB; User Id=*****; Password=*******; TrustServerCertificate=True;" 
+
+### Database Entities 
+
+#### Application User 
+- Id 
+- FirstName 
+- LastName 
+- Birthdate 
+- Country 
+
+#### Discussion 
+- Id 
+- Title 
+- Description 
+- CategoryId 
+- OpenerUserId 
+
+#### Comment 
+- Id 
+- Text 
+- CreatedAt 
+- UpdatedAt 
+- DiscussionId 
+- UserId 
+
+#### Category 
+- Id 
+- Name 
+- Description  
+
+#### Vote 
+- UserId 
+- CommentId 
+- VoteType 
