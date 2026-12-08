@@ -7,7 +7,9 @@ namespace ForumApp.Core.Services.Contracts
     {
         Task CreateAsync(DiscussionCreateFormModel model, string openerUserId);
 
-        Task<IEnumerable<DiscussionIndexViewModel>> GetAllAsync(); 
+        Task<IEnumerable<DiscussionIndexViewModel>> GetAllAsync();
+
+        Task<IEnumerable<DiscussionIndexViewModel>> GetAllCommentedByUserIdAsync(string userId); 
 
         Task<DiscussionViewModel> GetByIdAsync(int id);
 

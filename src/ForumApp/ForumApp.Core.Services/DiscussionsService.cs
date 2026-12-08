@@ -55,6 +55,24 @@ namespace ForumApp.Core.Services
                 .ToListAsync(); 
         }
 
+        public async Task<IEnumerable<DiscussionIndexViewModel>> GetAllCommentedByUserIdAsync(string userId)
+        {
+            return await this.context
+                .Discussions
+                .Where(d => d.Comments.Any(c => c.AuthorUserId == userId))
+                .Select(d => new DiscussionIndexViewModel()
+                {
+                    Id = d.Id,
+                    Title = d.Title,
+                    OpenerUser = new UserViewModel()
+                    {
+                        Id = d.OpenerUserId,
+                        Name = $"{d.OpenerUser.FirstName} {d.OpenerUser.LastName}"
+                    }
+                })
+                .ToListAsync();
+        }
+
         public async Task<DiscussionViewModel> GetByIdAsync(int id)
         {
             return await this.context.Discussions

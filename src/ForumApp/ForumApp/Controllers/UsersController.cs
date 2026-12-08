@@ -1,5 +1,6 @@
 ﻿using ForumApp.Core.Models.Discussion;
 using ForumApp.Core.Models.User;
+using ForumApp.Core.Services.Contracts;
 using ForumApp.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -9,11 +10,11 @@ namespace ForumApp.Controllers
 {
     public class UsersController : BaseController
     {
-        private readonly ForumAppContext context;
+        private readonly IDiscussionsService discussionsService; 
 
-        public UsersController(ForumAppContext context)
+        public UsersController(IDiscussionsService discussionsService)
         {
-            this.context = context; 
+            this.discussionsService = discussionsService; 
         }
 
         public IActionResult Index()
@@ -29,20 +30,7 @@ namespace ForumApp.Controllers
             {
                 return Unauthorized();
             }
-            IEnumerable<DiscussionIndexViewModel> model = await this.context
-                .Discussions 
-                .Where(d => d.Comments.Any(c => c.AuthorUserId == loggedUserId)) 
-                .Select(d => new DiscussionIndexViewModel()
-                {
-                    Id = d.Id,
-                    Title = d.Title, 
-                    OpenerUser = new UserViewModel()
-                    { 
-                        Id = d.OpenerUserId, 
-                        Name = $"{d.OpenerUser.FirstName} {d.OpenerUser.LastName}" 
-                    }
-                })
-                .ToListAsync(); 
+            IEnumerable<DiscussionIndexViewModel> model = await this.discussionsService.GetAllCommentedByUserIdAsync(loggedUserId); 
             return View(model); 
         }
     }
