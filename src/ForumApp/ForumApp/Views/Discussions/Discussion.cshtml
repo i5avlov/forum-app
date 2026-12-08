@@ -35,12 +35,9 @@
                             && c.AuthorUser.Id == Model.LoggedUserId)
                         {
                             <div class="comment-management-buttons d-flex">
-                                <form asp-controller="Comments" asp-action="Edit" asp-route-id="@c.Id" method="post">
-                                    <button type="submit" class="btn btn-outline-primary border-0">
-                                        <i class="bi bi-pencil me-1"></i>Edit
-                                    </button>
-                                </form>
-
+                                <a asp-controller="Comments" asp-action="Edit" asp-route-id="@c.Id" class="btn btn-outline-primary border-0">
+                                    <i class="bi bi-pencil me-1"></i>Edit
+                                </a> 
                                 <a asp-controller="Comments" asp-action="Delete" asp-route-id="@c.Id" class="btn btn-outline-danger border-0 ms-2 ">
                                     <i class="bi bi-x-lg me-1"></i>Delete
                                 </a>
