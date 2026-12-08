@@ -1,0 +1,21 @@
+﻿@model IEnumerable<DiscussionIndexViewModel> 
+
+@{
+    ViewData["Title"] = "Dashboard"; 
+}
+
+<div class="mb-4">
+    <h1 class="h3">@ViewData["Title"]</h1>
+</div>  
+
+<div>
+@foreach (var d in Model)
+{
+    <article class="mb-3">
+        <p class="mb-2">
+            <a asp-controller="Discussions" asp-action="Discussion" asp-route-id="@d.Id">@d.Title</a>
+        </p> 
+        <partial name="_UserPartial" model="@d.OpenerUser" /> 
+    </article>
+} 
+</div> 
