@@ -5,7 +5,7 @@ using System.Security.Claims;
 
 namespace ForumApp.Controllers
 {
-    public class CommentsController : Controller
+    public class CommentsController : BaseController
     {
         private readonly ICommentsService commentsService;
 
@@ -13,11 +13,6 @@ namespace ForumApp.Controllers
         {
             this.commentsService = commentsService;
         } 
-
-        public IActionResult Index()
-        {
-            return View();
-        }
 
         [HttpGet]
         public async Task<IActionResult> Edit(int id)

@@ -5,7 +5,7 @@ using System.Security.Claims;
 
 namespace ForumApp.Controllers
 {
-    public class VotesController : Controller
+    public class VotesController : BaseController
     {
         private readonly IDiscussionsService discussionsService;
         private readonly ICommentsService commentsService; 

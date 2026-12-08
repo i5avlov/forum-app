@@ -7,7 +7,7 @@ using System.Security.Claims;
 
 namespace ForumApp.Controllers
 {
-    public class UsersController : Controller
+    public class UsersController : BaseController
     {
         private readonly ForumAppContext context;
 
@@ -21,6 +21,7 @@ namespace ForumApp.Controllers
             return View();
         }
 
+        
         public async Task<IActionResult> Dashboard()
         {
             string? loggedUserId = this.User.FindFirstValue(ClaimTypes.NameIdentifier);

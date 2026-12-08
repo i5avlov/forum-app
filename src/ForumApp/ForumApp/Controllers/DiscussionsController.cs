@@ -3,13 +3,14 @@ using ForumApp.Core.Models.Comment;
 using ForumApp.Core.Models.Discussion;
 using ForumApp.Core.Services.Contracts;
 using ForumApp.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
 namespace ForumApp.Controllers
 {
-    public class DiscussionsController : Controller
+    public class DiscussionsController : BaseController
     {
         private readonly ForumAppContext context;
         private readonly IDiscussionsService discussionsService; 
@@ -26,6 +27,7 @@ namespace ForumApp.Controllers
         } 
 
         [HttpGet]
+        [AllowAnonymous] 
         public async Task<IActionResult> Index()
         {
             try
@@ -98,6 +100,7 @@ namespace ForumApp.Controllers
             } 
         }
 
+        [AllowAnonymous] 
         [HttpGet]
         public async Task<IActionResult> Discussion(int id)
         {
