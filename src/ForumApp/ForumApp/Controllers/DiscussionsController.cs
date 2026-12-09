@@ -100,8 +100,8 @@ namespace ForumApp.Controllers
             } 
         }
 
-        [AllowAnonymous] 
         [HttpGet]
+        [AllowAnonymous] 
         public async Task<IActionResult> Discussion(int id)
         {
             try

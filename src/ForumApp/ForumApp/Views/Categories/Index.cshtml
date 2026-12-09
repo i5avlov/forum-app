@@ -1,0 +1,26 @@
+﻿@model IEnumerable<CategoryViewModel> 
+
+@{ 
+    ViewData["Title"] = "All Categories"; 
+} 
+
+<h1 class="h3">@ViewData["Title"]</h1> 
+
+@if (Model.Any())
+{
+    <div>
+        @foreach (var c in Model)
+        {
+            <article class="mb-4">
+                <footer><span>@c.DiscussionsCount</span> @(c.DiscussionsCount == 1 ? "discussion" : "discussions")</footer> 
+                <p class="mb-2"> 
+                    <a asp-controller="Categories" asp-action="Index" asp-route-id="@c.Id">@c.Name</a> 
+                </p>
+            </article>
+        }
+    </div>
+} 
+else
+{
+    <p>No categories yet.</p> 
+}

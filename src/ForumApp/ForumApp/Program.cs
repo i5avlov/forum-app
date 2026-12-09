@@ -42,6 +42,8 @@ namespace ForumApp
             builder.Services.AddScoped<IVotesService, VotesService>();
             // Countries service 
             builder.Services.AddScoped<ICountriesService, CountriesService>(); 
+            // Categories service 
+            builder.Services.AddScoped<ICategoriesService, CategoriesService>(); 
             
             var app = builder.Build();
 
