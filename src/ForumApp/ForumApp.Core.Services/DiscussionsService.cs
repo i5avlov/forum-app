@@ -1,4 +1,5 @@
-﻿using ForumApp.Core.Models.Comment;
+﻿using ForumApp.Core.Models.Category;
+using ForumApp.Core.Models.Comment;
 using ForumApp.Core.Models.Discussion;
 using ForumApp.Core.Models.User;
 using ForumApp.Core.Models.Vote;
@@ -46,11 +47,27 @@ namespace ForumApp.Core.Services
                     Id = d.Id, 
                     Title = d.Title, 
                     CommentsCount = d.Comments.Count(), 
-                    OpenerUser = new UserViewModel()
+                    OpenerUser = MapUser(d.OpenerUser), 
+                    Category = new CategoryViewModel()
                     { 
-                        Id = d.OpenerUser.Id, 
-                        Name = $"{d.OpenerUser.FirstName} {d.OpenerUser.LastName}" 
-                    }
+                        Id = d.CategoryId, 
+                        Name = d.Category.Name 
+                    } 
+                })
+                .ToListAsync(); 
+        }
+
+        public async Task<IEnumerable<DiscussionIndexViewModel>> GetAllByCategoryIdAsync(int categoryId)
+        {
+            return await this.context
+                .Discussions
+                .Where(d => d.CategoryId == categoryId)
+                .Select(d => new DiscussionIndexViewModel()
+                { 
+                    Id = d.Id, 
+                    Title = d.Title, 
+                    CommentsCount = d.Comments.Count(), 
+                    OpenerUser = MapUser(d.OpenerUser)
                 })
                 .ToListAsync(); 
         }
@@ -64,11 +81,7 @@ namespace ForumApp.Core.Services
                 {
                     Id = d.Id,
                     Title = d.Title,
-                    OpenerUser = new UserViewModel()
-                    {
-                        Id = d.OpenerUserId,
-                        Name = $"{d.OpenerUser.FirstName} {d.OpenerUser.LastName}"
-                    }
+                    OpenerUser = MapUser(d.OpenerUser) 
                 })
                 .ToListAsync();
         }
@@ -126,6 +139,15 @@ namespace ForumApp.Core.Services
                     Name = d.OpenerUser.FirstName + " " + d.OpenerUser.LastName
                 })
                 .FirstOrDefaultAsync(); 
+        }
+
+        private static UserViewModel MapUser(ApplicationUser openerUser)
+        {
+            return new UserViewModel()
+            {
+                Id = openerUser.Id,
+                Name = $"{openerUser.FirstName} {openerUser.LastName}"
+            };
         }
     }
 }

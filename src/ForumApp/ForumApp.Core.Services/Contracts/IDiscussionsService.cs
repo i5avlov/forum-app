@@ -9,7 +9,9 @@ namespace ForumApp.Core.Services.Contracts
 
         Task<IEnumerable<DiscussionIndexViewModel>> GetAllAsync();
 
-        Task<IEnumerable<DiscussionIndexViewModel>> GetAllCommentedByUserIdAsync(string userId); 
+        Task<IEnumerable<DiscussionIndexViewModel>> GetAllCommentedByUserIdAsync(string userId);
+
+        Task<IEnumerable<DiscussionIndexViewModel>> GetAllByCategoryIdAsync(int categoryId); 
 
         Task<DiscussionViewModel> GetByIdAsync(int id);
 

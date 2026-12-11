@@ -1,0 +1,29 @@
+﻿@model CategoryDetailsViewModel 
+
+@{
+    ViewData["Title"] = $"Discussions in {Model.Name}"; 
+}
+
+<div class="mb-4"> 
+    <h1 class="h3">@ViewData["Title"]</h1> 
+</div>  
+
+@if (Model.Discussions.Any())
+{ 
+    <div>
+        @foreach (var d in Model.Discussions)
+        {
+            <article class="mb-4">
+                <div><span>@d.CommentsCount</span> @(d.CommentsCount == 1 ? "comment" : "comments")</div>
+                <p class="mb-2">
+                    <a asp-controller="Discussions" asp-action="Discussion" asp-route-id="@d.Id">@d.Title</a>
+                </p>
+                <partial name="_UserPartial" model="@d.OpenerUser" />
+            </article>
+        } 
+    </div>
+} 
+else
+{
+    <p>No discussions yet.</p>
+}
