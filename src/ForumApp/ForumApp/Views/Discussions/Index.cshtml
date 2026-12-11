@@ -12,7 +12,15 @@
         @foreach (var d in Model)
         {
             <article class="mb-4">
-                <div><span>@d.CommentsCount</span> @(d.CommentsCount == 1 ? "comment" : "comments")</div> 
+
+                <a class="d-inline-block badge rounded-pill px-2 text-white bg-primary text-decoration-none" href="Categories/Category/@d.Category?.Id">
+                    @d.Category?.Name
+                    </a> 
+                
+                
+                <div>
+                    <span>@d.CommentsCount</span> @(d.CommentsCount == 1 ? "comment" : "comments")
+                </div> 
                 <p class="mb-2"> 
                     <a asp-controller="Discussions" asp-action="Discussion" asp-route-id="@d.Id">@d.Title</a>
                 </p>

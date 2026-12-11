@@ -1,4 +1,5 @@
-﻿using ForumApp.Core.Models.User;
+﻿using ForumApp.Core.Models.Category;
+using ForumApp.Core.Models.User;
 
 namespace ForumApp.Core.Models.Discussion
 {
@@ -10,6 +11,8 @@ namespace ForumApp.Core.Models.Discussion
 
         public int CommentsCount { get; set; }
 
-        public UserViewModel OpenerUser { get; set; } = null!; 
+        public UserViewModel OpenerUser { get; set; } = null!;
+
+        public CategoryViewModel? Category { get; set; } 
     }
 }
